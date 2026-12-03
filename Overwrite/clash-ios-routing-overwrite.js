@@ -1,4 +1,4 @@
-// 自动生成。仅编辑 Overwrite/source/routing.yaml。source-sha256: 8a6884596fea68fc85f597b140d286679fb75553185d6d241fc0983a7c3ac702
+// 自动生成。仅编辑 Overwrite/source/routing.yaml。source-sha256: 2320464ec1e0a29e7836b1fae521e8478cbbea9b2a829bc0c9daef36ba773acb
 // 每次从原始订阅应用；不要将旧运行配置作为输入。
 function main(config) {
   if (!config || typeof config !== "object" || Array.isArray(config)) {
@@ -181,6 +181,7 @@ function main(config) {
     "DOMAIN-KEYWORD,yousician,DIRECT",
     "DOMAIN-SUFFIX,api.deepseek.com,DIRECT",
     "DOMAIN-KEYWORD,javdb,🇺🇲 美国节点",
+    "DOMAIN-KEYWORD,jdbstatic,🇺🇲 美国节点",
     "DOMAIN-KEYWORD,perplexity,🇯🇵 日本节点",
     "DOMAIN-SUFFIX,battlenet.com.cn,DIRECT",
     "DOMAIN-KEYWORD,sooplive,🇰🇷 韩国节点",

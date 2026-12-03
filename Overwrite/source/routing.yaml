@@ -313,6 +313,10 @@ rules:
   type: DOMAIN-KEYWORD
   value: javdb
   target: us
+- id: jdbstatic_us
+  type: DOMAIN-KEYWORD
+  value: jdbstatic
+  target: us
 - id: rule_038
   type: DOMAIN-KEYWORD
   value: perplexity

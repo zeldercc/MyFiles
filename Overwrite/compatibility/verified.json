@@ -1,5 +1,5 @@
 {
-  "reviewed_at": "2026-11-08",
+  "reviewed_at": "2026-12-03",
   "versions": {
     "OpenClash": {
       "version_kind": "github_release",
@@ -10,19 +10,19 @@
     "ClashMi": {
       "version_kind": "github_release",
       "version_url": "https://api.github.com/repos/KaringX/clashmi/releases/latest",
-      "reviewed_version": "v1.0.31.1703",
-      "release_url": "https://github.com/KaringX/clashmi/releases/tag/v1.0.31.1703"
+      "reviewed_version": "v1.0.33.1905",
+      "release_url": "https://github.com/KaringX/clashmi/releases/tag/v1.0.33.1905"
     },
     "Mihomo": {
       "version_kind": "github_release",
       "version_url": "https://api.github.com/repos/MetaCubeX/mihomo/releases/latest",
-      "reviewed_version": "v1.19.33",
-      "release_url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.33"
+      "reviewed_version": "v1.19.34",
+      "release_url": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.34"
     },
     "Stash": {
       "version_kind": "apple",
       "version_url": "https://itunes.apple.com/lookup?id=1596063349&country=tw",
-      "reviewed_version": "3.6.5",
+      "reviewed_version": "5.0.0",
       "release_url": "https://apps.apple.com/tw/app/stash/id1596063349"
     }
   },
@@ -41,33 +41,33 @@
     },
     {
       "name": "Clash Mi YAML 导入实现",
-      "url": "https://raw.githubusercontent.com/KaringX/clashmi/v1.0.31.1703/lib/app/modules/profile_patch_manager.dart",
+      "url": "https://raw.githubusercontent.com/KaringX/clashmi/v1.0.33.1905/lib/app/modules/profile_patch_manager.dart",
       "mode": "bytes",
-      "sha256": "eb72f873ae00f77918785c1b8e8175924f8f85ee2d8a25b3f16487c32ac67759"
+      "sha256": "af90e888055f726c32717d8c3ea6db03bc467d844969022059a7c7c3baed7f10"
     },
     {
       "name": "Clash Mi 官方覆写说明",
       "url": "https://clashmi.app/guide/faq",
       "mode": "visible_text",
-      "sha256": "63c16667b2369a4d14da49ca9eea3c45178636289133e50aacb27150f50a4ea5"
+      "sha256": "f71658cbade93934347cdbaa078f5e740414ff60539c39d462e831f8694d2a44"
     },
     {
       "name": "Stash 官方覆写规范",
       "url": "https://stash.wiki/en/configuration/override",
       "mode": "visible_text",
-      "sha256": "9b2199953c4099964c5e82a3a5e55bae099d2ed06429250f4ecf90da3be1bbf4"
+      "sha256": "f524048d5d01a3788ca23df72ff21efd4848ef539130e8e2518b82db70715a1f"
     },
     {
       "name": "Stash 官方规则类型",
       "url": "https://stash.wiki/en/rules/rule-types",
       "mode": "visible_text",
-      "sha256": "19942ee75af6e683dcd5d35df861bb93cc785f3d7aebb4da9a3c679fececdd9d"
+      "sha256": "56e39afc022b37644d72c9f4eedc49d3654194ad4d3031cf8cc35fb7a712ef66"
     },
     {
       "name": "Stash 官方规则集",
       "url": "https://stash.wiki/en/rules/rule-set",
       "mode": "visible_text",
-      "sha256": "a7c17f97e3915be1ebd11cf1ec06627d206e24cedd9e45c4f7f81268e5bfea8f"
+      "sha256": "d401c64abf71c66ebdd9e020b90168f852b2701ad708cf259d4c27e0193787fa"
     },
     {
       "name": "Hako JS 引擎当前源码",

@@ -145,6 +145,10 @@ rules:
   type: DOMAIN-KEYWORD
   value: manhuagui
   target: tw
+- id: hamreus_tw
+  type: DOMAIN-SUFFIX
+  value: i.hamreus.com
+  target: tw
 - id: meta_us
   type: RULE-SET
   value: Meta

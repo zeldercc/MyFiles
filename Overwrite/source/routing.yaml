@@ -147,7 +147,7 @@ rules:
   target: tw
 - id: hamreus_tw
   type: DOMAIN-SUFFIX
-  value: i.hamreus.com
+  value: hamreus.com
   target: tw
 - id: meta_us
   type: RULE-SET

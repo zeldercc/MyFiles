@@ -1,4 +1,4 @@
-# 自动生成。仅编辑 Overwrite/source/routing.yaml。source-sha256: e54b897717a1a711d994fab6cf8025c90cdaeec4ef463173ea6cc29e71c75dc5
+# 自动生成。仅编辑 Overwrite/source/routing.yaml。source-sha256: 71e91f7ce800dab145885e6a6fa15fe9410a3d4cfa9196f159c28a19ebd28ca8
 rule-providers:
   Meta:
     type: http
@@ -115,6 +115,7 @@ rule-providers:
 rules:
 - RULE-SET,Comic18,🇨🇳 台湾节点
 - DOMAIN-KEYWORD,manhuagui,🇨🇳 台湾节点
+- DOMAIN-SUFFIX,i.hamreus.com,🇨🇳 台湾节点
 - RULE-SET,Meta,🇺🇲 美国节点
 - RULE-SET,GoogleVoice,🇺🇲 美国节点
 - RULE-SET,Google,🇯🇵 日本节点

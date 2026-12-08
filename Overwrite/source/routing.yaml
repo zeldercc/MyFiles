@@ -141,6 +141,10 @@ rules:
   type: RULE-SET
   value: Comic18
   target: tw
+- id: manhuagui_tw
+  type: DOMAIN-KEYWORD
+  value: manhuagui
+  target: tw
 - id: meta_us
   type: RULE-SET
   value: Meta

@@ -194,7 +194,7 @@ function main(config) {
     if (original[key] !== undefined && !Array.isArray(original[key])) throw new Error(key + " 必须是数组");
   });
   ["rule-providers", "dns"].forEach(function (key) {
-    if (original[key] !== undefined && (!original[key] || typeof original[key] !== "object" || Array.isArray(original[key]))) throw new Error(key + " 必须是对象");
+    if (original[key] != null && (!original[key] || typeof original[key] !== "object" || Array.isArray(original[key]))) throw new Error(key + " 必须是对象");
   });
   var groups = original["proxy-groups"] || [];
   var newGroups = routing["proxy-groups"] || [];

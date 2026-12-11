@@ -109,6 +109,22 @@ class GenerationTests(unittest.TestCase):
         self.assertEqual(result['rules'], routing(self.source, 'flclash')['rules'] + self.base['rules'])
         self.assertEqual(result['proxies'], self.base['proxies'])
 
+    def test_flclash_accepts_null_mappings_from_subscription(self):
+        self.base.update({"rule-providers": None, "dns": None})
+        script = render(self.source)[FILES['flclash']]
+        result = self.run_js(script, self.base)
+        expected = routing(self.source, 'flclash')
+        self.assertEqual(result['rule-providers'], expected['rule-providers'])
+        self.assertEqual(result['rules'], expected['rules'] + self.base['rules'])
+        self.assertIsNone(result['dns'])
+
+    def test_flclash_rejects_invalid_non_null_mappings(self):
+        script = render(self.source)[FILES['flclash']]
+        for key in ('rule-providers', 'dns'):
+            with self.subTest(key=key):
+                with self.assertRaises(Invalid):
+                    self.run_js(script, {**self.base, key: []})
+
     def test_unknown_field_rejected(self):
         self.source['rules'][0]['targte'] = 'direct'
         with self.assertRaises(Invalid): render(self.source)

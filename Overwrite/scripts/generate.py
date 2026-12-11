@@ -206,7 +206,7 @@ JS_TEMPLATE = '''function main(config) {
     if (original[key] !== undefined && !Array.isArray(original[key])) throw new Error(key + " 必须是数组");
   });
   ["rule-providers", "dns"].forEach(function (key) {
-    if (original[key] !== undefined && (!original[key] || typeof original[key] !== "object" || Array.isArray(original[key]))) throw new Error(key + " 必须是对象");
+    if (__MAPPING_PRESENT__ && (!original[key] || typeof original[key] !== "object" || Array.isArray(original[key]))) throw new Error(key + " 必须是对象");
   });
   var groups = original["proxy-groups"] || [];
   var newGroups = routing["proxy-groups"] || [];
@@ -236,7 +236,11 @@ def render(source):
         r = routing(source, p)
         comment = f"自动生成。仅编辑 Overwrite/source/routing.yaml。source-sha256: {digest}\n"
         if p in JS_PLATFORMS:
-            text = "// " + comment + "// 每次从原始订阅应用；不要将旧运行配置作为输入。\n" + JS_TEMPLATE.replace("__ROUTING__", json.dumps(r, ensure_ascii=False, indent=2))
+            # FlClash may pass null for mappings omitted by the subscription.
+            mapping_present = "original[key] != null" if p == "flclash" else "original[key] !== undefined"
+            script = JS_TEMPLATE.replace("__MAPPING_PRESENT__", mapping_present)
+            script = script.replace("__ROUTING__", json.dumps(r, ensure_ascii=False, indent=2))
+            text = "// " + comment + "// 每次从原始订阅应用；不要将旧运行配置作为输入。\n" + script
         elif p == "openclash":
             body = {("+" + k if k in {"rules", "proxy-groups", "rule-providers"} else k): v for k, v in r.items()}
             text = "# " + comment + "[YAML]\n" + yaml.safe_dump(body, allow_unicode=True, sort_keys=False, width=1000)

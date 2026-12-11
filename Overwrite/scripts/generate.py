@@ -13,10 +13,16 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-PLATFORMS = ("clash", "openclash", "clashmi", "stash")
-FILES = dict(zip(PLATFORMS, (
-    "clash-ios-routing-overwrite.js", "openclash-routing-overwrite.yaml",
-    "clashmi-routing-overwrite.yaml", "stash-routing-overwrite.yaml")))
+FILES = {
+    "clash": "clash-ios-routing-overwrite.js",
+    "openclash": "openclash-routing-overwrite.yaml",
+    "clashmi": "clashmi-routing-overwrite.yaml",
+    "stash": "stash-routing-overwrite.yaml",
+    "flclash": "flclash-routing-overwrite.js",
+    "clashmeta": "clashmeta-routing-overwrite.yaml",
+}
+PLATFORMS = tuple(FILES)
+JS_PLATFORMS = {"clash", "flclash"}
 RULE_TYPES = {"DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD", "IP-CIDR", "IP-CIDR6", "RULE-SET"}
 
 
@@ -156,7 +162,7 @@ def validate(source):
             if rule["type"] != "DOMAIN-KEYWORD":
                 require(bool(re.fullmatch(r"[A-Za-z0-9_-]+(?:\.[A-Za-z0-9_-]+)*", rule["value"])), "域名语法错误")
     require(len(set(ids)) == len(ids), "rule.id 重复")
-    fields(source["platforms"], PLATFORMS, PLATFORMS, "platforms")
+    fields(source["platforms"], PLATFORMS, ("clash", "openclash", "clashmi", "stash"), "platforms")
     for p, options in source["platforms"].items():
         fields(options, {"dns"}, set(), p)
         if "dns" in options:
@@ -185,8 +191,9 @@ def routing(source, platform):
     result = {"rule-providers": providers, "rules": rules}
     if groups:
         result["proxy-groups"] = groups
-    if "dns" in source["platforms"][platform]:
-        result["dns"] = copy.deepcopy(source["platforms"][platform]["dns"])
+    options = source["platforms"].get(platform, {})
+    if "dns" in options:
+        result["dns"] = copy.deepcopy(options["dns"])
     return result
 
 
@@ -229,13 +236,15 @@ def render(source):
     for p in PLATFORMS:
         r = routing(source, p)
         comment = f"自动生成。仅编辑 Overwrite/source/routing.yaml。source-sha256: {digest}\n"
-        if p == "clash":
+        if p in JS_PLATFORMS:
             text = "// " + comment + "// 每次从原始订阅应用；不要将旧运行配置作为输入。\n" + JS_TEMPLATE.replace("__ROUTING__", json.dumps(r, ensure_ascii=False, indent=2))
         elif p == "openclash":
             body = {("+" + k if k in {"rules", "proxy-groups", "rule-providers"} else k): v for k, v in r.items()}
             text = "# " + comment + "[YAML]\n" + yaml.safe_dump(body, allow_unicode=True, sort_keys=False, width=1000)
         else:
-            body = r if p == "clashmi" else {"name": "Routing Override", "desc": "自定义分流及 Apple Push 回退规则", **r}
+            if p == "clashmeta":
+                comment += "# 请先合并到原始订阅，再作为完整配置导入 Clash Meta for Android。\n"
+            body = {"name": "Routing Override", "desc": "自定义分流及 Apple Push 回退规则", **r} if p == "stash" else r
             text = "# " + comment + yaml.safe_dump(body, allow_unicode=True, sort_keys=False, width=1000)
         outputs[FILES[p]] = text
     require(set(outputs) == set(FILES.values()), "输出文件路径清单不一致")
@@ -245,7 +254,7 @@ def render(source):
 def verify_outputs(source, outputs):
     require(set(outputs) == set(FILES.values()), "输出文件名称不正确")
     for p, name in FILES.items():
-        if p == "clash":
+        if p in JS_PLATFORMS:
             continue
         text = outputs[name]
         if p == "openclash":
@@ -271,8 +280,9 @@ def main():
     args.out.mkdir(parents=True, exist_ok=True)
     for name, text in outputs.items():
         (args.out / name).write_text(text, encoding="utf-8")
-    subprocess.run(["node", "--check", str(args.out / FILES["clash"])], check=True)
-    print(f"已生成并校验四份候选文件：{args.out}")
+    for platform in sorted(JS_PLATFORMS):
+        subprocess.run(["node", "--check", str(args.out / FILES[platform])], check=True)
+    print(f"已生成并校验 {len(FILES)} 份候选文件：{args.out}")
 
 
 if __name__ == "__main__":

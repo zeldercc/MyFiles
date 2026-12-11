@@ -92,7 +92,7 @@ def publication_problems(registry):
     if policy.get("mode") != "native_required":
         return ["未知发布策略，停止发布"]
     problems = []
-    for platform in ("clash", "openclash", "clashmi", "stash"):
+    for platform in ("clash", "openclash", "clashmi", "stash", "flclash", "clashmeta"):
         item = registry["native_acceptance"][platform]
         if item.get("accepted") is not True:
             problems.append(platform + " 原生客户端验收未完成")
@@ -108,7 +108,7 @@ def publication_problems(registry):
             checks = ("import", "update", "add", "modify", "delete", "empty", "base_preserved", "fixed_url")
             if doc.get("app_version") != item["app_version"] or any(doc.get("checks", {}).get(c) is not True for c in checks):
                 problems.append(platform + " 原生验收项目不完整")
-            key = {"openclash": "OpenClash", "clashmi": "ClashMi", "stash": "Stash"}.get(platform)
+            key = {"openclash": "OpenClash", "clashmi": "ClashMi", "stash": "Stash", "flclash": "FlClash", "clashmeta": "ClashMetaForAndroid"}.get(platform)
             if key and item["app_version"] != registry["versions"][key]["reviewed_version"]:
                 problems.append(platform + " 验收版本与规范版本不一致")
             if not doc.get("tested_at") or not doc.get("evidence") or not isinstance(doc["evidence"], list):
@@ -133,7 +133,7 @@ def main():
         if registry.get("publication_policy", {}).get("mode") == "automated_checks_only":
             print("用户要求跳过原生实测；允许在自动校验全部通过后发布。原生实测状态仍为未验证。")
         else:
-            print("四端原生验收记录通过")
+            print("各端原生验收记录通过")
         return
     result = check(registry)
     out = ROOT / ".build/upstream-report.json"; out.parent.mkdir(parents=True, exist_ok=True)

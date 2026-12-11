@@ -49,7 +49,7 @@ jobs:
         run: python Overwrite/scripts/check_upstream.py
       - name: Test additions, deletions and invalid inputs
         run: python -m unittest discover -s Overwrite/tests -v
-      - name: Generate four fixed-name candidates
+      - name: 生成全部固定名称的覆写文件
         run: python Overwrite/scripts/generate.py
       - name: Verify live rule sets with official Mihomo parser
         env:

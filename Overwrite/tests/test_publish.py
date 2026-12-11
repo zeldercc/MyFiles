@@ -40,7 +40,7 @@ class PublishTests(unittest.TestCase):
         build = self.repo / '.build/Overwrite'; build.mkdir(parents=True)
         for name, content in self.outputs.items():
             (build / name).write_text(content)
-            shutil.copyfile(ROOT / 'Overwrite/tests/fixtures' / name, self.repo / 'Overwrite' / name)
+            (self.repo / 'Overwrite' / name).write_text('old published content\n')
         (self.repo / '.gitignore').write_text('.build/\n')
         self.command(self.repo, 'add', '.')
         self.command(self.repo, 'commit', '-m', 'initial fixture')
@@ -51,7 +51,7 @@ class PublishTests(unittest.TestCase):
         name = request.full_url.rsplit('/', 1)[-1]
         return io.BytesIO(self.outputs[name].encode())
 
-    def test_all_four_fixed_files_published_in_one_commit(self):
+    def test_all_fixed_files_published_in_one_commit(self):
         with patch.object(publish, 'ROOT', self.repo), patch.dict(os.environ, {'GITHUB_REPOSITORY': 'local/test'}), patch.object(publish.urllib.request, 'urlopen', side_effect=self.urlopen):
             publish.main()
         current = self.command(self.repo, 'rev-parse', 'HEAD')

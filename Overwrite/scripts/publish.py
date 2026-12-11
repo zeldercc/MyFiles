@@ -30,10 +30,10 @@ def main():
     changed = git('diff', '--cached', '--name-only').splitlines()
     if not set(changed) <= set(paths): raise ValueError('暂存区含非固定输出文件')
     if not changed:
-        print('四份正式文件无需更新'); return
+        print('正式文件无需更新'); return
     git('config', 'user.name', 'github-actions[bot]')
     git('config', 'user.email', '41898282+github-actions[bot]@users.noreply.github.com')
-    git('commit', '-m', 'Generate four validated overrides')
+    git('commit', '-m', '自动发布已校验的覆写文件')
     git('push', 'origin', 'HEAD:main')
     repo = os.environ['GITHUB_REPOSITORY']
     for name, content in expected.items():
@@ -50,7 +50,7 @@ def main():
                 pass
             time.sleep(5)
         if not matched: raise ValueError('提交已推送，但固定 URL 内容尚未核对成功：' + name)
-    print('四份固定地址内容核对成功')
+    print(f'{len(FILES)} 个固定地址内容核对成功')
 
 
 if __name__ == '__main__': main()

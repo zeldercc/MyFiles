@@ -13,7 +13,8 @@ import tempfile
 import urllib.request
 from pathlib import Path
 
-from generate import ROOT, FILES, load, routing, yaml
+from generate import ROOT, FILES, JS_PLATFORMS, load, routing, yaml
+from merge_clashmeta import merge
 from check_upstream import fetch
 
 
@@ -106,12 +107,15 @@ def main():
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp)
             r = routing(source, p)
-            if p == 'clash':
+            if p in JS_PLATFORMS:
                 b = directory / 'base.json'; b.write_text(json.dumps(base))
                 result = subprocess.run(['node', str(ROOT / 'Overwrite/tests/run_js.cjs'), str(ROOT / '.build/Overwrite' / FILES[p]), str(b)], capture_output=True, text=True, check=True, timeout=10)
                 merged = json.loads(result.stdout); method = 'generated JS executed by Node; native engine pending'
             elif p == 'openclash':
                 merged = openclash_merge(base, r, directory); method = 'official OpenClash YAML.overwrite'
+            elif p == 'clashmeta':
+                fragment = load((ROOT / '.build/Overwrite' / FILES[p]).read_text(encoding='utf-8'))
+                merged = merge(base, fragment); method = 'generated fragment merged into an original profile'
             elif p == 'stash':
                 merged = documented_stash_merge(base, r); method = 'documented Stash merge simulation; native pending'
             else:

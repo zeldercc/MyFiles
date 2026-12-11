@@ -10,7 +10,6 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / 'Overwrite/scripts'))
 from generate import FILES, Invalid, load, render, routing, verify_outputs
 from check_upstream import publication_problems
-from merge_clashmeta import merge
 
 
 class GenerationTests(unittest.TestCase):
@@ -109,22 +108,6 @@ class GenerationTests(unittest.TestCase):
         result = self.run_js(script, self.base)
         self.assertEqual(result['rules'], routing(self.source, 'flclash')['rules'] + self.base['rules'])
         self.assertEqual(result['proxies'], self.base['proxies'])
-
-    def test_android_merge_preserves_base_and_applies_deletion(self):
-        base = copy.deepcopy(self.base)
-        generated = load(render(self.source)[FILES['clashmeta']])
-        self.assertEqual(merge(self.base, generated)['rules'], generated['rules'] + base['rules'])
-        self.source['rules'].pop(0)
-        updated = merge(self.base, load(render(self.source)[FILES['clashmeta']]))
-        self.assertNotIn(generated['rules'][0], updated['rules'])
-        self.assertEqual(updated['proxies'], base['proxies'])
-        self.assertEqual(updated['dns'], base['dns'])
-        self.assertEqual(self.base, base)
-
-    def test_android_merge_rejects_a_base_with_missing_targets(self):
-        self.base['proxy-groups'] = []
-        with self.assertRaises(Invalid):
-            merge(self.base, load(render(self.source)[FILES['clashmeta']]))
 
     def test_unknown_field_rejected(self):
         self.source['rules'][0]['targte'] = 'direct'

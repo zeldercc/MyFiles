@@ -19,7 +19,6 @@ FILES = {
     "clashmi": "clashmi-routing-overwrite.yaml",
     "stash": "stash-routing-overwrite.yaml",
     "flclash": "flclash-routing-overwrite.js",
-    "clashmeta": "clashmeta-routing-overwrite.yaml",
 }
 PLATFORMS = tuple(FILES)
 JS_PLATFORMS = {"clash", "flclash"}
@@ -242,8 +241,6 @@ def render(source):
             body = {("+" + k if k in {"rules", "proxy-groups", "rule-providers"} else k): v for k, v in r.items()}
             text = "# " + comment + "[YAML]\n" + yaml.safe_dump(body, allow_unicode=True, sort_keys=False, width=1000)
         else:
-            if p == "clashmeta":
-                comment += "# 请先合并到原始订阅，再作为完整配置导入 Clash Meta for Android。\n"
             body = {"name": "Routing Override", "desc": "自定义分流及 Apple Push 回退规则", **r} if p == "stash" else r
             text = "# " + comment + yaml.safe_dump(body, allow_unicode=True, sort_keys=False, width=1000)
         outputs[FILES[p]] = text

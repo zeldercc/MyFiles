@@ -1,12 +1,12 @@
 # 单源覆写自动生成
 
-日常只编辑 `Overwrite/source/routing.yaml`。原有四个正式输出沿用固定地址，新增 FlClash 和 Clash Meta for Android 两份产物。
+日常只编辑 `Overwrite/source/routing.yaml`。原有四个正式输出沿用固定地址，FlClash 使用独立的固定地址。
 
 发布策略为 `automated_checks_only`。GitHub Actions 全部自动校验通过后发布，客户端实测由用户选择跳过。
 
 ## 自动流程
 
-源文件提交到 main 后，工作流先查询官方最新版本及规范指纹，再运行增删测试、生成六份候选、下载公开规则集，使用官方 Mihomo 核心检查。所有检查成功后保存候选附件。当前按用户指定策略跳过原生实测门槛，全部自动校验成功后将有变化的正式输出作为一个提交发布。
+源文件提交到 main 后，工作流先查询官方最新版本及规范指纹，再运行增删测试、生成五份候选、下载公开规则集，使用官方 Mihomo 核心检查。所有检查成功后保存候选附件。当前按用户指定策略跳过原生实测门槛，全部自动校验成功后将有变化的正式输出作为一个提交发布。
 
 上游版本变化、文档或解析代码指纹变化、查询失败、源文件错误、规则集下载失败、核心检查失败都会停止本次生成或发布，保留原正式输出。
 
@@ -18,23 +18,13 @@ https://raw.githubusercontent.com/zeldercc/MyFiles/main/Overwrite/openclash-rout
 https://raw.githubusercontent.com/zeldercc/MyFiles/main/Overwrite/clashmi-routing-overwrite.yaml
 https://raw.githubusercontent.com/zeldercc/MyFiles/main/Overwrite/stash-routing-overwrite.yaml
 https://raw.githubusercontent.com/zeldercc/MyFiles/main/Overwrite/flclash-routing-overwrite.js
-https://raw.githubusercontent.com/zeldercc/MyFiles/main/Overwrite/clashmeta-routing-overwrite.yaml
 ```
 
 不要使用固定提交号作为持续更新地址。
 
-## FlClash 和 Clash Meta for Android
+## FlClash
 
 - FlClash 使用 `flclash-routing-overwrite.js`。将脚本内容粘贴到「扩展 → 扩展脚本」，并为原订阅选中该脚本。规则发布后，重新复制固定地址里的最新脚本即可。
-- Clash Meta for Android 使用 `clashmeta-routing-overwrite.yaml` 作为合并输入。从仓库取最新版本后，在本机将规则合并到原始订阅，再导入生成的完整 YAML。基础配置的节点、代理集合、原有分流和兜底规则会保留。所引用的策略组名称需要和原订阅一致。
-- 两份新产物默认同步通用规则。配置了 `platforms` 的规则按清单控制投放。若依赖自定义组，同步把相应客户端加入该组的 `platforms`。
-
-在仓库根目录运行，输出路径请使用尚未存在的文件名。每次更新都使用同一份未合并过的原始订阅。
-
-```sh
-python -m pip install -r Overwrite/requirements.txt
-python Overwrite/scripts/merge_clashmeta.py 原始订阅.yaml Android完整配置.yaml
-```
 
 ## 日常增加、删除和修改
 

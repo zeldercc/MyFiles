@@ -30,12 +30,6 @@
       "version_url": "https://api.github.com/repos/concord-net/FlClash/releases/latest",
       "reviewed_version": "v0.9.5",
       "release_url": "https://github.com/concord-net/FlClash/releases/tag/v0.9.5"
-    },
-    "ClashMetaForAndroid": {
-      "version_kind": "github_release",
-      "version_url": "https://api.github.com/repos/MetaCubeX/ClashMetaForAndroid/releases/latest",
-      "reviewed_version": "v2.11.37",
-      "release_url": "https://github.com/MetaCubeX/ClashMetaForAndroid/releases/tag/v2.11.37"
     }
   },
   "normative_sources": [
@@ -98,18 +92,6 @@
       "url": "https://raw.githubusercontent.com/concord-net/FlClash/v0.9.5/lib/providers/actions/setup.dart",
       "mode": "bytes",
       "sha256": "bcfa8677b8af22919ef579b6d20b8946169ecd35d50124233003d3573378ace4"
-    },
-    {
-      "name": "ClashMetaForAndroid 覆写字段",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/v2.11.37/core/src/main/java/com/github/kr328/clash/core/model/ConfigurationOverride.kt",
-      "mode": "bytes",
-      "sha256": "24eedfab5c69d79f79ba3cc5ac64ee1d229e6d2c78ceb123efbf60ae01af19bd"
-    },
-    {
-      "name": "ClashMetaForAndroid 配置处理和订阅检查",
-      "url": "https://raw.githubusercontent.com/MetaCubeX/ClashMetaForAndroid/v2.11.37/core/src/main/golang/native/config/process.go",
-      "mode": "bytes",
-      "sha256": "99587fd7321a99502151ba8db95132f145e7a99f20e016e700a17cbf0d2ff25b"
     }
   ],
   "native_acceptance": {
@@ -138,12 +120,6 @@
       "reason": "等待真实客户端导入、更新、增删及固定 URL 实测"
     },
     "flclash": {
-      "accepted": false,
-      "app_version": "",
-      "evidence_file": "",
-      "reason": "按用户要求仅做规范和自动校验"
-    },
-    "clashmeta": {
       "accepted": false,
       "app_version": "",
       "evidence_file": "",

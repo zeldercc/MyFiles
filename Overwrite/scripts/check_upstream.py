@@ -92,7 +92,7 @@ def publication_problems(registry):
     if policy.get("mode") != "native_required":
         return ["未知发布策略，停止发布"]
     problems = []
-    for platform in ("clash", "openclash", "clashmi", "stash", "flclash", "clashmeta"):
+    for platform in ("clash", "openclash", "clashmi", "stash", "flclash"):
         item = registry["native_acceptance"][platform]
         if item.get("accepted") is not True:
             problems.append(platform + " 原生客户端验收未完成")
@@ -108,7 +108,7 @@ def publication_problems(registry):
             checks = ("import", "update", "add", "modify", "delete", "empty", "base_preserved", "fixed_url")
             if doc.get("app_version") != item["app_version"] or any(doc.get("checks", {}).get(c) is not True for c in checks):
                 problems.append(platform + " 原生验收项目不完整")
-            key = {"openclash": "OpenClash", "clashmi": "ClashMi", "stash": "Stash", "flclash": "FlClash", "clashmeta": "ClashMetaForAndroid"}.get(platform)
+            key = {"openclash": "OpenClash", "clashmi": "ClashMi", "stash": "Stash", "flclash": "FlClash"}.get(platform)
             if key and item["app_version"] != registry["versions"][key]["reviewed_version"]:
                 problems.append(platform + " 验收版本与规范版本不一致")
             if not doc.get("tested_at") or not doc.get("evidence") or not isinstance(doc["evidence"], list):
